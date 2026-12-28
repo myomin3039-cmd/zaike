@@ -50,6 +50,7 @@ body{
 .tab.active{background:#0d9488;color:#fff;border-color:#0d9488}
 .qr{width:210px;height:210px;margin:10px auto;border-radius:14px;border:2px dashed #0d9488;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:13px;color:#0f172a}
 .qr img{width:100%;height:100%;object-fit:cover}
+.msg{margin-top:8px;font-size:12px;color:#2dd4bf;min-height:18px}
 </style>
 </head>
 <body>
@@ -74,10 +75,10 @@ body{
     <a class="sp" href="https://www.facebook.com/saike2010" target="_blank" rel="noopener noreferrer">
       <span data-mnw="ဖေ့စ်ဘုတ်" data-my="ဖေ့စ်ဘွတ်ခ်">ဖေ့စ်ဘုတ်</span>
     </a>
-    <button class="sp" onclick="go('tg')">
+    <button class="sp" type="button" onclick="go('tg')">
       <span data-mnw="တယ်လီဂရမ်" data-my="တယ်လီဂရမ်">တယ်လီဂရမ်</span>
     </button>
-    <button class="sp" onclick="go('yt')">
+    <button class="sp" type="button" onclick="go('yt')">
       <span data-mnw="ယူကျုဗ်" data-my="ယူကျူ့ဘ်">ယူကျုဗ်</span>
     </button>
   </div>
@@ -91,12 +92,12 @@ body{
     <div class="rdesc" data-mnw="ဍဵုဒၞာဲသၟဝ်ဏအ်တုဲ ဍေန်လောတ်ကေတ်ဖါင် တိုက်ရိုက်မာန်ရအဴ။" data-my="အောက်ပါခလုတ်ကို နှိပ်ပြီး တိုက်ရိုက်ဒေါင်းလုဒ်ယူနိုင်ပါတယ်။">ဍဵုဒၞာဲသၟဝ်ဏအ်တုဲ ဍေန်လောတ်ကေတ်ဖါင် တိုက်ရိုက်မာန်ရအဴ။</div>
   </div>
 
-  <button class="btn b1" onclick="go('dl')">
+  <button class="btn b1" type="button" onclick="go('dl')">
     <span class="bt" data-mnw="ဍေန်လောတ်ကေတ်ဖါင် သက္ကုၚုဟ်မး 📥" data-my="ဖိုင်အား အခမဲ့ ဒေါင်းလုဒ်ယူမည် 📥">ဍေန်လောတ်ကေတ်ဖါင် သက္ကုၚုဟ်မး 📥</span>
     <span class="bs" data-mnw="ဟွံဒးကဵုၚုဟ်မး ကေတ်တိုက်ရိုက်မာန်ရ" data-my="အခကြေးငွေ ပေးရန်မလိုပါ">ဟွံဒးကဵုၚုဟ်မး ကေတ်တိုက်ရိုက်မာန်ရ</span>
   </button>
 
-  <button class="btn b2" onclick="openM()">
+  <button class="btn b2" type="button" onclick="openM()">
     <span class="bt" data-mnw="ထံက်ပၚ်ဇြဟတ် နကဵုစေတနာ 💚" data-my="စေတနာအလျောက် အားပေးမည် 💚">ထံက်ပၚ်ဇြဟတ် နကဵုစေတနာ 💚</span>
     <span class="bs" data-mnw="KPay / WavePay QR ဖြင့် အားပေးရန်" data-my="KPay / WavePay QR ဖြင့် အားပေးရန်">KPay / WavePay QR ဖြင့် အားပေးရန်</span>
   </button>
@@ -104,13 +105,18 @@ body{
 
 <div class="modal" id="m" onclick="if(event.target===this)closeM()">
   <div class="mbox">
-    <button class="close" onclick="closeM()">&times;</button>
-    <h3 style="margin-bottom:6px">KPay / WavePay</h3>
+    <button class="close" type="button" onclick="closeM()">&times;</button>
+    <h3 id="payTitle" style="margin-bottom:6px" data-mnw="ထံက်ပၚ်ဇြဟတ်" data-my="စေတနာအလျောက် အားပေးရန်">ထံက်ပၚ်ဇြဟတ်</h3>
     <div class="tabs">
-      <button class="tab active" onclick="setPay('kpay',this)">KPay</button>
-      <button class="tab" onclick="setPay('wave',this)">WavePay</button>
+      <button class="tab active" type="button" onclick="setPay('kpay',this)">KPay</button>
+      <button class="tab" type="button" onclick="setPay('wave',this)">WavePay</button>
     </div>
-    <div class="qr" id="qrBox">KPay QR ပုံ ထည့်ရန်</div>
+    <div class="qr" id="qrBox"></div>
+    <p id="payAcc" style="font-size:13px;color:#cbd5e1;margin:8px 0 10px"></p>
+    <button class="sp" type="button" onclick="copyAcc()" style="width:100%;justify-content:center">
+      <span data-mnw="ကော်ပီနံပါတ်" data-my="နံပါတ် ကော်ပီကူးမည်">ကော်ပီနံပါတ်</span>
+    </button>
+    <div class="msg" id="copyMsg"></div>
   </div>
 </div>
 
@@ -122,10 +128,46 @@ const LINKS = {
   dl: 'https://example.com/file.pdf'
 };
 
-const QR_IMAGES = {
-  kpay: '',
-  wave: ''
+function makeSvgQr(label, color){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="210" height="210" viewBox="0 0 210 210">
+    <rect width="210" height="210" fill="#ffffff"/>
+    <rect x="16" y="16" width="52" height="52" fill="none" stroke="${color}" stroke-width="8"/>
+    <rect x="29" y="29" width="26" height="26" fill="${color}"/>
+    <rect x="142" y="16" width="52" height="52" fill="none" stroke="${color}" stroke-width="8"/>
+    <rect x="155" y="29" width="26" height="26" fill="${color}"/>
+    <rect x="16" y="142" width="52" height="52" fill="none" stroke="${color}" stroke-width="8"/>
+    <rect x="29" y="155" width="26" height="26" fill="${color}"/>
+    <rect x="84" y="24" width="12" height="12" fill="#0f172a"/>
+    <rect x="108" y="40" width="12" height="12" fill="#0f172a"/>
+    <rect x="84" y="64" width="12" height="12" fill="#0f172a"/>
+    <rect x="24" y="84" width="12" height="12" fill="#0f172a"/>
+    <rect x="48" y="96" width="12" height="12" fill="#0f172a"/>
+    <rect x="84" y="92" width="42" height="26" rx="6" fill="${color}"/>
+    <text x="105" y="109" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="700">${label}</text>
+    <rect x="142" y="88" width="16" height="16" fill="#0f172a"/>
+    <rect x="170" y="112" width="16" height="16" fill="#0f172a"/>
+    <rect x="92" y="142" width="16" height="16" fill="#0f172a"/>
+    <rect x="122" y="158" width="16" height="16" fill="#0f172a"/>
+    <rect x="156" y="152" width="28" height="28" fill="none" stroke="#0f172a" stroke-width="6"/>
+  </svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+const PAY_INFO = {
+  kpay: {
+    qr: makeSvgQr('KPAY', '#0284c7'),
+    name: 'သိုက်လွဳ ဗဂေါ',
+    phone: '09xxxxxxxxx'
+  },
+  wave: {
+    qr: makeSvgQr('WAVE', '#eab308'),
+    name: 'သိုက်လွဳ ဗဂေါ',
+    phone: '09xxxxxxxxx'
+  }
 };
+
+let currentPay = 'kpay';
+let currentLang = 'mnw';
 
 function go(key){
   const url = LINKS[key] || key;
@@ -133,6 +175,7 @@ function go(key){
 }
 
 function setL(lang, btn){
+  currentLang = lang;
   document.documentElement.lang = lang;
   document.querySelectorAll('.lbtn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
@@ -142,7 +185,17 @@ function setL(lang, btn){
   });
 }
 
+function renderPay(){
+  const info = PAY_INFO[currentPay];
+  const box = document.getElementById('qrBox');
+  const acc = document.getElementById('payAcc');
+  document.getElementById('copyMsg').textContent = '';
+  box.innerHTML = info ? `<img src="${info.qr}" alt="${currentPay.toUpperCase()} QR">` : '';
+  acc.textContent = info ? `${info.name} · ${info.phone}` : '';
+}
+
 function openM(){
+  renderPay();
   document.getElementById('m').classList.add('open');
 }
 
@@ -151,14 +204,20 @@ function closeM(){
 }
 
 function setPay(type, btn){
+  currentPay = type;
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   btn.classList.add('active');
-  const box = document.getElementById('qrBox');
-  if(QR_IMAGES[type]){
-    box.innerHTML = `<img src="${QR_IMAGES[type]}" alt="${type} QR">`;
-  }else{
-    box.textContent = type.toUpperCase() + ' QR ပုံ ထည့်ရန်';
-  }
+  renderPay();
+}
+
+function copyAcc(){
+  const info = PAY_INFO[currentPay];
+  if(!info || !info.phone) return;
+  const msgEl = document.getElementById('copyMsg');
+  const doneText = currentLang === 'my' ? 'ကော်ပီကူးပြီးပါပြီ' : 'ကော်ပီကူးတုဲယျ';
+  navigator.clipboard?.writeText(info.phone)
+    .then(() => { msgEl.textContent = doneText; })
+    .catch(() => { msgEl.textContent = info.phone; });
 }
 </script>
 </body>
