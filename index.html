@@ -4,10 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>သိုက်လွဳ ဗဂေါ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-  font-family:system-ui,-apple-system,sans-serif;
+  font-family:"Noto Sans Myanmar",system-ui,-apple-system,sans-serif;
   background:#0f172a;
   color:#f8fafc;
   min-height:100vh;
@@ -18,7 +21,7 @@ body{
   padding:20px;
 }
 .top{width:100%;max-width:440px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.badge{background:#1e293b;border:1px solid #334155;padding:6px 14px;border-radius:50px;font-size:13px;font-weight:600;color:#2dd4bf;cursor:pointer}
+.badge{background:#1e293b;border:1px solid #334155;padding:6px 14px;border-radius:50px;font-size:13px;font-weight:600;color:#2dd4bf;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .lang{background:#1e293b;border:1px solid #334155;padding:4px;border-radius:50px;display:flex}
 .lbtn{border:none;background:transparent;padding:6px 14px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;color:#94a3b8}
 .lbtn.active{background:#0d9488;color:#fff}
@@ -27,7 +30,7 @@ body{
 .name{font-size:20px;font-weight:700;margin-bottom:6px;color:#f8fafc}
 .bio{font-size:14px;line-height:1.7;color:#cbd5e1;margin-bottom:16px}
 .socials{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.sp{background:#0f172a;border:1px solid #334155;color:#2dd4bf;padding:6px 14px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer}
+.sp{background:#0f172a;border:1px solid #334155;color:#2dd4bf;padding:6px 14px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .rbox{background:#0f172a;border:1px solid #1e3a3a;border-radius:18px;padding:16px;text-align:left;margin-bottom:18px}
 .rtop{display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px;font-weight:600;color:#2dd4bf}
 .tag{background:#1e293b;color:#38bdf8;padding:2px 8px;border-radius:12px;border:1px solid #334155;font-size:11px}
@@ -52,21 +55,9 @@ body{
 <body>
 
 <div class="top">
-  <a
-    class="badge"
-    href="https://www.facebook.com/saike2010"
-    target="_blank"
-    rel="noopener noreferrer"
-    style="text-decoration:none"
-  >
+  <a class="badge" href="https://www.facebook.com/saike2010" target="_blank" rel="noopener noreferrer">
     🌿 <span data-mnw="မုက်လိက်ပူဂိုလ်" data-my="ကိုယ်ပိုင်စာမျက်နှာ">မုက်လိက်ပူဂိုလ်</span>
   </a>
-
-  <div class="lang">
-    <button class="lbtn active" onclick="setL('mnw',this)">မန်</button>
-    <button class="lbtn" onclick="setL('my',this)">မြန်မာ</button>
-  </div>
-</div>
 
   <div class="lang">
     <button class="lbtn active" onclick="setL('mnw',this)">မန်</button>
@@ -80,9 +71,15 @@ body{
   <p class="bio" data-mnw="ဒုၚ်တၠုၚ်ရအဴ! ပ္ဍဲမုက်လိက်ဏအ် ကေတ်လိက်အုပ်ကီု သီုကဵုဖါင်နာနာတအ် သက္ကုၚုဟ်မး ဍေန်လောတ်ကေတ်မာန်ရ။" data-my="ကြိုဆိုပါတယ်! ဒီစာမျက်နှာလေးကနေ စာအုပ်နဲ့ ဖိုင်များကို အခမဲ့ ဒေါင်းလုဒ်ရယူနိုင်ပါတယ်။">ဒုၚ်တၠုၚ်ရအဴ! ပ္ဍဲမုက်လိက်ဏအ် ကေတ်လိက်အုပ်ကီု သီုကဵုဖါင်နာနာတအ် သက္ကုၚုဟ်မး ဍေန်လောတ်ကေတ်မာန်ရ။</p>
 
   <div class="socials">
-    <button class="sp" onclick="go('fb')">Facebook</button>
-    <button class="sp" onclick="go('tg')">Telegram</button>
-    <button class="sp" onclick="go('yt')">YouTube</button>
+    <a class="sp" href="https://www.facebook.com/saike2010" target="_blank" rel="noopener noreferrer">
+      <span data-mnw="ဖေ့စ်ဘုတ်" data-my="ဖေ့စ်ဘွတ်ခ်">ဖေ့စ်ဘုတ်</span>
+    </a>
+    <button class="sp" onclick="go('tg')">
+      <span data-mnw="တယ်လီဂရမ်" data-my="တယ်လီဂရမ်">တယ်လီဂရမ်</span>
+    </button>
+    <button class="sp" onclick="go('yt')">
+      <span data-mnw="ယူကျုဗ်" data-my="ယူကျူ့ဘ်">ယူကျုဗ်</span>
+    </button>
   </div>
 
   <div class="rbox">
@@ -126,8 +123,8 @@ const LINKS = {
 };
 
 const QR_IMAGES = {
-  kpay: '', // ဥပမာ 'kpay-qr.jpg'
-  wave: ''  // ဥပမာ 'wave-qr.jpg'
+  kpay: '',
+  wave: ''
 };
 
 function go(key){
@@ -136,6 +133,7 @@ function go(key){
 }
 
 function setL(lang, btn){
+  document.documentElement.lang = lang;
   document.querySelectorAll('.lbtn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   document.querySelectorAll('[data-mnw]').forEach(el => {
