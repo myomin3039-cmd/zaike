@@ -6,11 +6,11 @@
 <title>သိုက်လွဳ ဗဂေါ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-  font-family:"Noto Sans Myanmar",system-ui,-apple-system,sans-serif;
+  font-family:"Padauk","Noto Sans Myanmar",system-ui,-apple-system,sans-serif;
   background:#0f172a;
   color:#f8fafc;
   min-height:100vh;
@@ -34,13 +34,13 @@ body{
 .rbox{background:#0f172a;border:1px solid #1e3a3a;border-radius:18px;padding:16px;text-align:left;margin-bottom:18px}
 .rtop{display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px;font-weight:600;color:#2dd4bf}
 .tag{background:#1e293b;color:#38bdf8;padding:2px 8px;border-radius:12px;border:1px solid #334155;font-size:11px}
-.rtitle{font-size:16px;font-weight:700;margin-bottom:4px;color:#f8fafc}
+.rtitle{font-size:16px;font-weight:700;margin-bottom:4px;color:#f8fafc;line-height:1.5}
 .rdesc{font-size:13px;color:#94a3b8;line-height:1.6}
 .btn{display:block;width:100%;padding:14px;border-radius:15px;cursor:pointer;margin-bottom:12px;border:none}
 .b1{background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;box-shadow:0 6px 18px rgba(13,148,136,.3)}
 .b2{background:#0f172a;color:#2dd4bf;border:1.5px solid #0d9488}
-.bt{display:block;font-size:15px;font-weight:700;margin-bottom:2px}
-.bs{display:block;font-size:12px;opacity:.9}
+.bt{display:block;font-size:15px;font-weight:700;margin-bottom:4px;line-height:1.5}
+.bs{display:block;font-size:12px;opacity:.9;line-height:1.5}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);justify-content:center;align-items:center;padding:20px;z-index:99}
 .modal.open{display:flex}
 .mbox{background:#1e293b;border:1px solid #334155;color:#f8fafc;border-radius:24px;padding:22px;max-width:350px;width:100%;text-align:center;position:relative}
@@ -81,21 +81,21 @@ body{
       <span class="tag">PDF</span>
     </div>
     <div class="rtitle" data-mnw="လိက်အုပ်ကေုာံ စၞောန်ထ္ၜးနဲပညာ ၂၀၂၆" data-my="လမ်းညွှန်စာအုပ်နှင့် နည်းပညာမှတ်စု ၂၀၂၆">လိက်အုပ်ကေုာံ စၞောန်ထ္ၜးနဲပညာ ၂၀၂၆</div>
-    <div class="rdesc" data-mnw="ဍဵုဒၞာဲသၟဝ်ဏအ်တုဲ ဍေန်လောတ်ကေတ်ဖါင် တိုက်ရိုက်မာန်ရအဴ။" data-my="အောက်ပါခလုတ်ကို နှိပ်ပြီး တိုက်ရိုက်ဒေါင်းလုဒ်ယူနိုင်ပါတယ်။">ဍဵုဒၞာဲသၟဝ်ဏအ်တုဲ ဍေန်လောတ်ကေတ်ဖါင် တိုက်ရိုက်မာန်ရအဴ။</div>
+    <div class="rdesc" data-mnw="ဍဵုဒၞာဲသၟဝ်ဏအ်တုဲ ဍေန်လောတ်ကေတ်ဖါင် တိုက်ရိုက်မာန်ရ။" data-my="အောက်ပါခလုတ်ကို နှိပ်ပြီး တိုက်ရိုက်ဒေါင်းလုဒ်ယူနိုင်ပါတယ်။">ဍဵုဒၞာဲသၟဝ်ဏအ်တုဲ ဍေန်လောတ်ကေတ်ဖါင် တိုက်ရိုက်မာန်ရ။</div>
   </div>
 
   <button class="btn b1" type="button" onclick="go('dl')">
-    <span class="bt" data-mnw="ဍေန်လောတ်ကေတ်ဖါင် သက္ကုၚုဟ်မး 📥" data-my="ဖိုင်အား အခမဲ့ ဒေါင်းလုဒ်ယူမည် 📥">ဍေန်လောတ်ကေတ်ဖါင် သက္ကုၚုဟ်မး 📥</span>
-    <span class="bs" data-mnw="ဟွံဒးကဵုၚုဟ်မး ကေတ်တိုက်ရိုက်မာန်ရ" data-my="အခကြေးငွေ ပေးရန်မလိုပါ">ဟွံဒးကဵုၚုဟ်မး ကေတ်တိုက်ရိုက်မာန်ရ</span>
+    <span class="bt" data-mnw="ဒေါင်းလုဒ်ဖိုင် (အခမဲ့) 📥" data-my="ဖိုင်အား အခမဲ့ ဒေါင်းလုဒ်ယူမည် 📥">ဒေါင်းလုဒ်ဖိုင် (အခမဲ့) 📥</span>
+    <span class="bs" data-mnw="ဟွံဒးကဵုၚုဟ်မး ကေတ်တိုက်ရိုက်မာန်" data-my="အခကြေးငွေ ပေးရန်မလိုပါ">ဟွံဒးကဵုၚုဟ်မး ကေတ်တိုက်ရိုက်မာန်</span>
   </button>
 
   <button class="btn b2" type="button" onclick="go('group')">
-    <span class="bt" data-mnw="ဂရုပ္ပ္ဍဲ Telegram 💬" data-my="Telegram Group ဝင်မည် 💬">ဂရုပ္ပ္ဍဲ Telegram 💬</span>
+    <span class="bt" data-mnw="Telegram Group 💬" data-my="Telegram Group ဝင်မည် 💬">Telegram Group 💬</span>
     <span class="bs" data-mnw="ဆက်သွယ်ရန်" data-my="အသစ်ထွက်ဖိုင်များ ရယူရန်">ဆက်သွယ်ရန်</span>
   </button>
 
   <button class="btn b2" type="button" onclick="openM()">
-    <span class="bt" data-mnw="ထံက်ပၚ်ဇြဟတ် နကဵုစေတနာ 💚" data-my="စေတနာအလျောက် အားပေးမည် 💚">ထံက်ပၚ်ဇြဟတ် နကဵုစေတနာ 💚</span>
+    <span class="bt" data-mnw="စေတနာအလျောက် ထောက်ပံ့ရန် 💚" data-my="စေတနာအလျောက် အားပေးမည် 💚">စေတနာအလျောက် ထောက်ပံ့ရန် 💚</span>
     <span class="bs" data-mnw="KBZPay QR ဖြင့် အားပေးရန်" data-my="KBZPay QR ဖြင့် အားပေးရန်">KBZPay QR ဖြင့် အားပေးရန်</span>
   </button>
 </div>
@@ -118,7 +118,7 @@ body{
     </button>
 
     <button class="sp" type="button" onclick="go('msg')" style="width:100%;justify-content:center;margin-top:8px">
-      <span data-mnw="ပို့စလစ် (Messenger)" data-my="ငွေလွှဲပြေစာ ပို့မည်">ငွေလွှဲပြေစာ ပို့မည်</span>
+      <span data-mnw="ငွေလွှဲပြေစာ ပို့မည်" data-my="ငွေလွှဲပြေစာ ပို့မည်">ငွေလွှဲပြေစာ ပို့မည်</span>
     </button>
 
     <div class="msg" id="copyMsg"></div>
