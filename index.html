@@ -30,7 +30,7 @@ body{
 .name{font-size:20px;font-weight:700;margin-bottom:6px;color:#f8fafc}
 .bio{font-size:14px;line-height:1.7;color:#cbd5e1;margin-bottom:16px}
 .socials{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.sp{background:#0f172a;border:1px solid #334155;color:#2dd4bf;padding:6px 14px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.sp{background:#0f172a;border:1px solid #334155;color:#2dd4bf;padding:8px 14px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .rbox{background:#0f172a;border:1px solid #1e3a3a;border-radius:18px;padding:16px;text-align:left;margin-bottom:18px}
 .rtop{display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px;font-weight:600;color:#2dd4bf}
 .tag{background:#1e293b;color:#38bdf8;padding:2px 8px;border-radius:12px;border:1px solid #334155;font-size:11px}
@@ -45,10 +45,7 @@ body{
 .modal.open{display:flex}
 .mbox{background:#1e293b;border:1px solid #334155;color:#f8fafc;border-radius:24px;padding:22px;max-width:350px;width:100%;text-align:center;position:relative}
 .close{position:absolute;top:12px;right:16px;background:none;border:none;font-size:24px;cursor:pointer;color:#94a3b8}
-.tabs{display:flex;justify-content:center;gap:8px;margin:12px 0}
-.tab{padding:6px 14px;border-radius:20px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer}
-.tab.active{background:#0d9488;color:#fff;border-color:#0d9488}
-.qr{width:210px;height:210px;margin:10px auto;border-radius:14px;border:2px dashed #0d9488;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:13px;color:#0f172a}
+.qr{width:210px;height:210px;margin:14px auto 10px;border-radius:14px;border:2px dashed #0d9488;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .qr img{width:100%;height:100%;object-fit:cover}
 .msg{margin-top:8px;font-size:12px;color:#2dd4bf;min-height:18px}
 </style>
@@ -61,8 +58,8 @@ body{
   </a>
 
   <div class="lang">
-    <button class="lbtn active" onclick="setL('mnw',this)">မန်</button>
-    <button class="lbtn" onclick="setL('my',this)">မြန်မာ</button>
+    <button class="lbtn active" type="button" onclick="setL('mnw',this)">မန်</button>
+    <button class="lbtn" type="button" onclick="setL('my',this)">မြန်မာ</button>
   </div>
 </div>
 
@@ -99,23 +96,27 @@ body{
 
   <button class="btn b2" type="button" onclick="openM()">
     <span class="bt" data-mnw="ထံက်ပၚ်ဇြဟတ် နကဵုစေတနာ 💚" data-my="စေတနာအလျောက် အားပေးမည် 💚">ထံက်ပၚ်ဇြဟတ် နကဵုစေတနာ 💚</span>
-    <span class="bs" data-mnw="KPay / WavePay QR ဖြင့် အားပေးရန်" data-my="KPay / WavePay QR ဖြင့် အားပေးရန်">KPay / WavePay QR ဖြင့် အားပေးရန်</span>
+    <span class="bs" data-mnw="KBZPay QR ဖြင့် အားပေးရန်" data-my="KBZPay QR ဖြင့် အားပေးရန်">KBZPay QR ဖြင့် အားပေးရန်</span>
   </button>
 </div>
 
 <div class="modal" id="m" onclick="if(event.target===this)closeM()">
   <div class="mbox">
     <button class="close" type="button" onclick="closeM()">&times;</button>
-    <h3 id="payTitle" style="margin-bottom:6px" data-mnw="ထံက်ပၚ်ဇြဟတ်" data-my="စေတနာအလျောက် အားပေးရန်">ထံက်ပၚ်ဇြဟတ်</h3>
-    <div class="tabs">
-      <button class="tab active" type="button" onclick="setPay('kpay',this)">KPay</button>
-      <button class="tab" type="button" onclick="setPay('wave',this)">WavePay</button>
-    </div>
+    <h3 style="margin-bottom:4px">KBZPay (KPay)</h3>
+    <p style="font-size:12px;color:#94a3b8" data-mnw="ပုံကို ဖိနှိပ်ပြီး သိမ်းနိုင်သည် (သို့) ခလုတ်နှိပ်ပါ" data-my="ပုံကို ဖိနှိပ်ပြီး သိမ်းနိုင်သည် (သို့) ခလုတ်နှိပ်ပါ">ပုံကို ဖိနှိပ်ပြီး သိမ်းနိုင်သည် (သို့) ခလုတ်နှိပ်ပါ</p>
+
     <div class="qr" id="qrBox"></div>
     <p id="payAcc" style="font-size:13px;color:#cbd5e1;margin:8px 0 10px"></p>
+
     <button class="sp" type="button" onclick="copyAcc()" style="width:100%;justify-content:center">
       <span data-mnw="ကော်ပီနံပါတ်" data-my="နံပါတ် ကော်ပီကူးမည်">ကော်ပီနံပါတ်</span>
     </button>
+
+    <button class="sp" type="button" onclick="downloadQr()" style="width:100%;justify-content:center;margin-top:8px">
+      <span data-mnw="QR ပုံ သိမ်းမည်" data-my="QR ပုံ သိမ်းမည်">QR ပုံ သိမ်းမည်</span>
+    </button>
+
     <div class="msg" id="copyMsg"></div>
   </div>
 </div>
@@ -153,20 +154,12 @@ function makeSvgQr(label, color){
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
 
-const PAY_INFO = {
-  kpay: {
-    qr: makeSvgQr('KPAY', '#0284c7'),
-    name: 'သိုက်လွဳ ဗဂေါ',
-    phone: '09xxxxxxxxx'
-  },
-  wave: {
-    qr: makeSvgQr('WAVE', '#eab308'),
-    name: 'သိုက်လွဳ ဗဂေါ',
-    phone: '09xxxxxxxxx'
-  }
+const KPAY_INFO = {
+  qr: makeSvgQr('KPAY', '#0284c7'),
+  name: 'သိုက်လွဳ ဗဂေါ',
+  phone: '09xxxxxxxxx'
 };
 
-let currentPay = 'kpay';
 let currentLang = 'mnw';
 
 function go(key){
@@ -186,12 +179,9 @@ function setL(lang, btn){
 }
 
 function renderPay(){
-  const info = PAY_INFO[currentPay];
-  const box = document.getElementById('qrBox');
-  const acc = document.getElementById('payAcc');
   document.getElementById('copyMsg').textContent = '';
-  box.innerHTML = info ? `<img src="${info.qr}" alt="${currentPay.toUpperCase()} QR">` : '';
-  acc.textContent = info ? `${info.name} · ${info.phone}` : '';
+  document.getElementById('qrBox').innerHTML = `<img src="${KPAY_INFO.qr}" alt="KBZPay QR">`;
+  document.getElementById('payAcc').textContent = `${KPAY_INFO.name} · ${KPAY_INFO.phone}`;
 }
 
 function openM(){
@@ -203,21 +193,21 @@ function closeM(){
   document.getElementById('m').classList.remove('open');
 }
 
-function setPay(type, btn){
-  currentPay = type;
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  btn.classList.add('active');
-  renderPay();
-}
-
 function copyAcc(){
-  const info = PAY_INFO[currentPay];
-  if(!info || !info.phone) return;
   const msgEl = document.getElementById('copyMsg');
   const doneText = currentLang === 'my' ? 'ကော်ပီကူးပြီးပါပြီ' : 'ကော်ပီကူးတုဲယျ';
-  navigator.clipboard?.writeText(info.phone)
+  navigator.clipboard?.writeText(KPAY_INFO.phone)
     .then(() => { msgEl.textContent = doneText; })
-    .catch(() => { msgEl.textContent = info.phone; });
+    .catch(() => { msgEl.textContent = KPAY_INFO.phone; });
+}
+
+function downloadQr(){
+  const a = document.createElement('a');
+  a.href = KPAY_INFO.qr;
+  a.download = 'kpay-qr.svg';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
 }
 </script>
 </body>
