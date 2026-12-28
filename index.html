@@ -4,28 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ဒုၚ်တၠုၚ်ရအဴ - ကြိုဆိုပါတယ်</title>
-  <link href="https://googleapis.com" rel="stylesheet">
 <style>
+@import url('https://googleapis.com');
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Noto Sans Myanmar','Pyidaungsu',sans-serif;background:linear-gradient(135deg,#090d16,#0f172a,#062c2b);color:#f1f5f9;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 16px}
+body,button{font-family:'Noto Sans Myanmar',sans-serif}
+body{background:linear-gradient(135deg,#090d16,#0f172a,#062c2b);color:#f1f5f9;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 16px}
 .top{width:100%;max-width:440px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 .badge{background:#1e293b;border:1px solid #334155;padding:6px 14px;border-radius:50px;font-size:13px;font-weight:600;color:#2dd4bf}
 .lang{background:#1e293b;border:1px solid #334155;padding:4px;border-radius:50px;display:flex}
 .lbtn{border:none;background:transparent;padding:6px 14px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;color:#94a3b8}
 .lbtn.active{background:#0d9488;color:#fff}
 .card{background:#1e293b;border:1px solid #334155;width:100%;max-width:440px;border-radius:26px;padding:26px 20px;box-shadow:0 12px 32px rgba(0,0,0,.45);text-align:center}
-.avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:0 4px 15px rgba(13,148,136,.35)}
+.avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
 .name{font-size:20px;font-weight:700;margin-bottom:6px;color:#f8fafc}
 .bio{font-size:14px;line-height:1.6;color:#cbd5e1;margin-bottom:16px}
 .socials{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .sp{background:#0f172a;border:1px solid #334155;color:#2dd4bf;padding:6px 14px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer}
-.sp:hover{background:#0d9488;color:#fff;border-color:#0d9488}
 .rbox{background:#0f172a;border:1px solid #1e3a3a;border-radius:18px;padding:16px;text-align:left;margin-bottom:18px}
 .rtop{display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px;font-weight:600;color:#2dd4bf}
 .tag{background:#1e293b;color:#38bdf8;padding:2px 8px;border-radius:12px;border:1px solid #334155;font-size:11px}
 .rtitle{font-size:16px;font-weight:700;margin-bottom:4px;color:#f8fafc}
 .rdesc{font-size:13px;color:#94a3b8}
-.btn{display:block;width:100%;padding:14px;border-radius:15px;cursor:pointer;margin-bottom:12px;border:none;font-family:inherit}
+.btn{display:block;width:100%;padding:14px;border-radius:15px;cursor:pointer;margin-bottom:12px;border:none}
 .b1{background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;box-shadow:0 6px 18px rgba(13,148,136,.3)}
 .b2{background:#0f172a;color:#2dd4bf;border:1.5px solid #0d9488}
 .bt{display:block;font-size:15px;font-weight:700;margin-bottom:2px}
@@ -36,10 +36,9 @@ body{font-family:'Noto Sans Myanmar','Pyidaungsu',sans-serif;background:linear-g
 .tabs{display:flex;justify-content:center;gap:8px;margin:12px 0}
 .tab{padding:6px 14px;border-radius:20px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer}
 .tab.active{background:#0d9488;color:#fff;border-color:#0d9488}
-.qr{width:210px;height:210px;margin:10px auto;border-radius:14px;border:2px dashed #0d9488;background:#ffffff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:13px;color:#0f172a}
+.qr{width:210px;height:210px;margin:10px auto;border-radius:14px;border:2px dashed #0d9488;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:13px;color:#0f172a}
 .qr img{width:100%;height:100%;object-fit:cover}
 </style>
-
 </head>
 <body>
 
@@ -53,7 +52,7 @@ body{font-family:'Noto Sans Myanmar','Pyidaungsu',sans-serif;background:linear-g
 
 <div class="card">
   <div class="avatar">✨</div>
-  <h1 class="name" data-mnw="သိုက်လွဳ ဗဂေါ" data-my="ဆိုက်လဝီ">သိုက်လွဳ ဗဂေါ</h1>
+  <h1 class="name" data-mnw="နာဲမန် (Zaike)" data-my="နိုင်မွန် (Zaike)">နာဲမန် (Zaike)</h1>
   <p class="bio" data-mnw="ဒုၚ်တၠုၚ်ရအဴ! ပ္ဍဲမုက်လိက်ဏအ် ကေတ်လိက်အုပ်ကီု သီုကဵုဖါင်နာနာတအ် သက္ကုၚုဟ်မး ဍေန်လောတ်ကေတ်မာန်ရ။" data-my="ကြိုဆိုပါတယ်! ဒီစာမျက်နှာလေးကနေ စာအုပ်နဲ့ ဖိုင်များကို အခမဲ့ ဒေါင်းလုဒ်ရယူနိုင်ပါတယ်။">ဒုၚ်တၠုၚ်ရအဴ! ပ္ဍဲမုက်လိက်ဏအ် ကေတ်လိက်အုပ်ကီု သီုကဵုဖါင်နာနာတအ် သက္ကုၚုဟ်မး ဍေန်လောတ်ကေတ်မာန်ရ။</p>
 
   <div class="socials">
@@ -99,7 +98,7 @@ body{font-family:'Noto Sans Myanmar','Pyidaungsu',sans-serif;background:linear-g
 
 <script>
 const LINKS={
-  fb:'https://www.facebook.com/saike2010',
+  fb:'https://facebook.com',
   tg:'https://t.me',
   yt:'https://youtube.com',
   dl:'https://google.com'
