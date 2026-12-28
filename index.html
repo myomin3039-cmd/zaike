@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>လက်ဖက်ရည်တိုက်ပါ - Buy Me a Tea</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f6efe9;
+            --card-bg: #ffffff;
+            --inner-box: #fbf6f2;
+            --primary-brown: #9c5624;
+            --primary-hover: #7d431a;
+            --text-dark: #2c1e16;
+            --text-muted: #6e5d53;
+            --border-light: #e6d7cc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 16px;
+        }
+
+        /* Top Header */
+        .header {
+            width: 100%;
+            max-width: 440px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .brand-pill {
+            background: var(--card-bg);
+            padding: 8px 16px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .lang-switch {
+            background: var(--card-bg);
+            padding: 4px;
+            border-radius: 50px;
+            display: flex;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active {
+            background: var(--primary-brown);
+            color: white;
+        }
+
+        /* Main Card */
+        .main-card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 440px;
+            border-radius: 24px;
+            padding: 24px 20px;
+            box-shadow: 0 10px 30px rgba(156, 86, 36, 0.08);
+            border-top: 6px solid var(--primary-brown);
+            text-align: center;
+        }
+
+        /* File Info Box */
+        .file-box {
+            background: var(--inner-box);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        .file-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .file-tag {
+            font-size: 12px;
+            color: var(--primary-brown);
+            font-weight: 600;
+        }
+
+        .file-badge {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .file-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* Tea Cup Illustration */
+        .cup-icon {
+            font-size: 64px;
+            margin: 10px 0 16px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* Main Text */
+        .headline {
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            padding: 0 8px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border-radius: 16px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.15s, background 0.2s;
+            margin-bottom: 14px;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-yes {
+            background: var(--primary-brown);
+            color: white;
+            border: none;
+            box-shadow: 0 6px 16px rgba(156, 86, 36, 0.25);
+        }
+
+        .btn-yes:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-no {
+            background: var(--card-bg);
+            color: var(--text-dark);
+            border: 1.5px solid var(--border-light);
+        }
+
+        .btn-no:hover {
+            background: var(--inner-box);
+        }
+
+        .btn-title {
+            display: block;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .btn-sub {
+            display: block;
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .btn-no .btn-sub {
+            color: var(--text-muted);
+        }
+
+        /* Modal for KPay QR */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 100;
+        }
+
+        .modal-box {
+            background: white;
+            padding: 24px;
+            border-radius: 24px;
+            max-width: 360px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+
+        .qr-placeholder {
+            width: 220px;
+            height: 220px;
+            margin: 16px auto;
+            border-radius: 12px;
+            border: 2px dashed var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .qr-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="brand-pill">
+            <span>🍵</span>
+            <span data-my="လက်ဖက်ရည်တိုက်ပါ" data-en="Buy Me a Tea">လက်ဖက်ရည်တိုက်ပါ</span>
+        </div>
+        <div class="lang-switch">
+            <button class="lang-btn active" onclick="setLang('my', this)">မြန်မာ</button>
+            <button class="lang-btn" onclick="setLang('en', this)">EN</button>
+        </div>
+    </div>
+
+    <div class="main-card">
+        <div class="file-box">
+            <div class="file-header">
+                <span class="file-tag" data-my="မျှဝေထားသော အခမဲ့ဖိုင်" data-en="Shared Free Resource">မျှဝေထားသော အခမဲ့ဖိုင်</span>
+                <span class="file-badge">PDF</span>
+            </div>
+            <div class="file-title">The AI Agent Guide 2026</div>
+        </div>
+
+        <div class="cup-icon">☕</div>
+
+        <h1 class="headline" data-my="လက်ဖက်ရည်တစ်ခွက် တိုက်မလားဗျာ? ☕" data-en="Would you like to buy me a tea? ☕">
+            လက်ဖက်ရည်တစ်ခွက် တိုက်မလားဗျာ? ☕
+        </h1>
+        <p class="description" 
+           data-my="ဒီဖိုင်လေး အသုံးဝင်ရင် လက်ဖက်ရည်တစ်ခွက် တိုက်ပြီး အားပေးလို့ရပါတယ်။ မတိုက်လည်း အခမဲ့ ဒေါင်းလုဒ်ယူလို့ရပါတယ်။" 
+           data-en="If you find this file helpful, you can support me with a cup of tea. Otherwise, feel free to download it for free!">
+            ဒီဖိုင်လေး အသုံးဝင်ရင် လက်ဖက်ရည်တစ်ခွက် တိုက်ပြီး အားပေးလို့ရပါတယ်။ မတိုက်လည်း အခမဲ့ ဒေါင်းလုဒ်ယူလို့ရပါတယ်။
+        </p>
+
+        <button class="btn btn-yes" onclick="openModal()">
+            <span class="btn-title" data-my="တိုက်မယ် (Yes) ☕" data-en="Yes, I'll buy one ☕">တိုက်မယ် (Yes) ☕</span>
+            <span class="btn-sub" data-my="KPay QR ဖြင့် စေတနာအလျောက် အားပေးမည်" data-en="Support voluntarily via KPay QR">KPay QR ဖြင့် စေတနာအလျောက် အားပေးမည်</span>
+        </button>
+
+        <a href="https://google.com" target="_blank" class="btn btn-no">
+            <span class="btn-title" data-my="မတိုက်တော့ပါ — အခမဲ့ရယူမည် (No)" data-en="No thanks — Download Free">မတိုက်တော့ပါ — အခမဲ့ရယူမည် (No)</span>
+            <span class="btn-sub" data-my="အားနာစရာမလိုပါ၊ ဖိုင်ကို တိုက်ရိုက်ဒေါင်းလုဒ်ယူနိုင်ပါ" data-en="No worries at all, download the file directly">အားနာစရာမလိုပါ၊ ဖိုင်ကို တိုက်ရိုက်ဒေါင်းလုဒ်ယူနိုင်ပါ</span>
+        </a>
+    </div>
+
+    <div class="modal-overlay" id="qrModal">
+        <div class="modal-box">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h3 style="margin-bottom: 6px;">ကျေးဇူးအထူးတင်ပါတယ် 🙏</h3>
+            <p style="font-size: 13px; color: #6e5d53;">အောက်ပါ KPay QR ကို Scan ဖတ်ပြီး အားပေးနိုင်ပါတယ်</p>
+            
+            <div class="qr-placeholder">
+                <img src="kpay-qr.png" alt="KPay QR Code">
+            </div>
+
+            <a href="https://google.com" target="_blank" class="btn btn-yes" style="margin-bottom: 0;">
+                <span class="btn-title">ဖိုင်အား ဒေါင်းလုဒ်ရယူရန် 📥</span>
+            </a>
+        </div>
+    </div>
+
