@@ -52,7 +52,21 @@ body{
 <body>
 
 <div class="top">
-  <div class="badge" onclick="go('fb')">🌿 <span data-mnw="မုက်လိက်ပူဂိုလ်" data-my="ကိုယ်ပိုင်စာမျက်နှာ">မုက်လိက်ပူဂိုလ်</span></div>
+  <a
+    class="badge"
+    href="https://www.facebook.com/saike2010"
+    target="_blank"
+    rel="noopener noreferrer"
+    style="text-decoration:none"
+  >
+    🌿 <span data-mnw="မုက်လိက်ပူဂိုလ်" data-my="ကိုယ်ပိုင်စာမျက်နှာ">မုက်လိက်ပူဂိုလ်</span>
+  </a>
+
+  <div class="lang">
+    <button class="lbtn active" onclick="setL('mnw',this)">မန်</button>
+    <button class="lbtn" onclick="setL('my',this)">မြန်မာ</button>
+  </div>
+</div>
 
   <div class="lang">
     <button class="lbtn active" onclick="setL('mnw',this)">မန်</button>
