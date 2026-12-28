@@ -78,6 +78,9 @@ body{
     <button class="sp" type="button" onclick="go('yt')">
       <span data-mnw="ယူကျုဗ်" data-my="ယူကျူ့ဘ်">ယူကျုဗ်</span>
     </button>
+    <button class="sp" type="button" onclick="go('tt')">
+      <span data-mnw="တစ်တော့" data-my="တစ်တော့">တစ်တော့</span>
+    </button>
   </div>
 
   <div class="rbox">
@@ -92,6 +95,11 @@ body{
   <button class="btn b1" type="button" onclick="go('dl')">
     <span class="bt" data-mnw="ဍေန်လောတ်ကေတ်ဖါင် သက္ကုၚုဟ်မး 📥" data-my="ဖိုင်အား အခမဲ့ ဒေါင်းလုဒ်ယူမည် 📥">ဍေန်လောတ်ကေတ်ဖါင် သက္ကုၚုဟ်မး 📥</span>
     <span class="bs" data-mnw="ဟွံဒးကဵုၚုဟ်မး ကေတ်တိုက်ရိုက်မာန်ရ" data-my="အခကြေးငွေ ပေးရန်မလိုပါ">ဟွံဒးကဵုၚုဟ်မး ကေတ်တိုက်ရိုက်မာန်ရ</span>
+  </button>
+
+  <button class="btn b2" type="button" onclick="go('group')">
+    <span class="bt" data-mnw="ဂရုပ္ပ္ဍဲတဲလ်လဳဂရမ် 💬" data-my="Telegram Group ဝင်မည် 💬">ဂရုပ္ပ္ဍဲတဲလ်လဳဂရမ် 💬</span>
+    <span class="bs" data-mnw="ဆက်သွယ်ရန်" data-my="အသစ်ထွက်ဖိုင်များ ရယူရန်">အသစ်ထွက်ဖိုင်များ ရယူရန်</span>
   </button>
 
   <button class="btn b2" type="button" onclick="openM()">
@@ -117,6 +125,10 @@ body{
       <span data-mnw="QR ပုံ သိမ်းမည်" data-my="QR ပုံ သိမ်းမည်">QR ပုံ သိမ်းမည်</span>
     </button>
 
+    <button class="sp" type="button" onclick="go('msg')" style="width:100%;justify-content:center;margin-top:8px">
+      <span data-mnw="ပို့စလစ် (Messenger)" data-my="ငွေလွှဲပြေစာ ပို့မည်">ငွေလွှဲပြေစာ ပို့မည်</span>
+    </button>
+
     <div class="msg" id="copyMsg"></div>
   </div>
 </div>
@@ -126,36 +138,14 @@ const LINKS = {
   fb: 'https://www.facebook.com/saike2010',
   tg: 'https://t.me/your_channel',
   yt: 'https://youtube.com/@your_channel',
-  dl: 'https://example.com/file.pdf'
+  tt: 'https://www.tiktok.com/@your_id',
+  dl: 'https://example.com/file.pdf',
+  group: 'https://t.me/your_group',
+  msg: 'https://m.me/saike2010'
 };
 
-function makeSvgQr(label, color){
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="210" height="210" viewBox="0 0 210 210">
-    <rect width="210" height="210" fill="#ffffff"/>
-    <rect x="16" y="16" width="52" height="52" fill="none" stroke="${color}" stroke-width="8"/>
-    <rect x="29" y="29" width="26" height="26" fill="${color}"/>
-    <rect x="142" y="16" width="52" height="52" fill="none" stroke="${color}" stroke-width="8"/>
-    <rect x="155" y="29" width="26" height="26" fill="${color}"/>
-    <rect x="16" y="142" width="52" height="52" fill="none" stroke="${color}" stroke-width="8"/>
-    <rect x="29" y="155" width="26" height="26" fill="${color}"/>
-    <rect x="84" y="24" width="12" height="12" fill="#0f172a"/>
-    <rect x="108" y="40" width="12" height="12" fill="#0f172a"/>
-    <rect x="84" y="64" width="12" height="12" fill="#0f172a"/>
-    <rect x="24" y="84" width="12" height="12" fill="#0f172a"/>
-    <rect x="48" y="96" width="12" height="12" fill="#0f172a"/>
-    <rect x="84" y="92" width="42" height="26" rx="6" fill="${color}"/>
-    <text x="105" y="109" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="700">${label}</text>
-    <rect x="142" y="88" width="16" height="16" fill="#0f172a"/>
-    <rect x="170" y="112" width="16" height="16" fill="#0f172a"/>
-    <rect x="92" y="142" width="16" height="16" fill="#0f172a"/>
-    <rect x="122" y="158" width="16" height="16" fill="#0f172a"/>
-    <rect x="156" y="152" width="28" height="28" fill="none" stroke="#0f172a" stroke-width="6"/>
-  </svg>`;
-  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-}
-
 const KPAY_INFO = {
-  qr: makeSvgQr('KPAY', '#0284c7'),
+  qr: './kpay-qr.jpg',
   name: 'သိုက်လွဳ ဗဂေါ',
   phone: '09xxxxxxxxx'
 };
@@ -204,7 +194,7 @@ function copyAcc(){
 function downloadQr(){
   const a = document.createElement('a');
   a.href = KPAY_INFO.qr;
-  a.download = 'kpay-qr.svg';
+  a.download = 'kpay-qr.jpg';
   document.body.appendChild(a);
   a.click();
   a.remove();
