@@ -3,13 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ဒုၚ်တၠုၚ်ရအဴ - ကြိုဆိုပါတယ်</title>
+<title>သိုက်လွဳ ဗဂေါ</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body,button{font-family:'Noto Sans Myanmar',sans-serif !important}
-body{background:linear-gradient(135deg,#090d16,#0f172a,#062c2b);color:#f1f5f9;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 16px}
+body{
+  font-family:system-ui,-apple-system,sans-serif;
+  background:#0f172a;
+  color:#f8fafc;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
 .top{width:100%;max-width:440px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.badge{background:#1e293b;border:1px solid #334155;padding:6px 14px;border-radius:50px;font-size:13px;font-weight:600;color:#2dd4bf}
+.badge{background:#1e293b;border:1px solid #334155;padding:6px 14px;border-radius:50px;font-size:13px;font-weight:600;color:#2dd4bf;cursor:pointer}
 .lang{background:#1e293b;border:1px solid #334155;padding:4px;border-radius:50px;display:flex}
 .lbtn{border:none;background:transparent;padding:6px 14px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;color:#94a3b8}
 .lbtn.active{background:#0d9488;color:#fff}
@@ -30,6 +39,7 @@ body{background:linear-gradient(135deg,#090d16,#0f172a,#062c2b);color:#f1f5f9;mi
 .bt{display:block;font-size:15px;font-weight:700;margin-bottom:2px}
 .bs{display:block;font-size:12px;opacity:.9}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);justify-content:center;align-items:center;padding:20px;z-index:99}
+.modal.open{display:flex}
 .mbox{background:#1e293b;border:1px solid #334155;color:#f8fafc;border-radius:24px;padding:22px;max-width:350px;width:100%;text-align:center;position:relative}
 .close{position:absolute;top:12px;right:16px;background:none;border:none;font-size:24px;cursor:pointer;color:#94a3b8}
 .tabs{display:flex;justify-content:center;gap:8px;margin:12px 0}
@@ -42,7 +52,7 @@ body{background:linear-gradient(135deg,#090d16,#0f172a,#062c2b);color:#f1f5f9;mi
 <body>
 
 <div class="top">
-  <div class="badge" onclick="go('https://www.facebook.com/saike2010')" style="cursor:pointer">🌿 <span data-mnw="မုက်လိက်ပူဂိုလ်" data-my="ကိုယ်ပိုင်စာမျက်နှာ">မုက်လိက်ပူဂိုလ်</span></div>
+  <div class="badge" onclick="go('fb')">🌿 <span data-mnw="မုက်လိက်ပူဂိုလ်" data-my="ကိုယ်ပိုင်စာမျက်နှာ">မုက်လိက်ပူဂိုလ်</span></div>
 
   <div class="lang">
     <button class="lbtn active" onclick="setL('mnw',this)">မန်</button>
@@ -63,7 +73,7 @@ body{background:linear-gradient(135deg,#090d16,#0f172a,#062c2b);color:#f1f5f9;mi
 
   <div class="rbox">
     <div class="rtop">
-      <span data-mnw="ဟွံသကုတ်လဝ်ၚုဟ်" data-my="အခမဲ့မျှဝေသောဖိုင်">ဟွံစကုတ်လဝ်ၚုဟ်ၜး</span>
+      <span data-mnw="ဟွံသကုတ်လဝ်ၚုဟ်" data-my="အခမဲ့မျှဝေသောဖိုင်">ဟွံသကုတ်လဝ်ၚုဟ်</span>
       <span class="tag">PDF</span>
     </div>
     <div class="rtitle" data-mnw="လိက်အုပ်ကေုာံ စၞောန်ထ္ၜးနဲပညာ ၂၀၂၆" data-my="လမ်းညွှန်စာအုပ်နှင့် နည်းပညာမှတ်စု ၂၀၂၆">လိက်အုပ်ကေုာံ စၞောန်ထ္ၜးနဲပညာ ၂၀၂၆</div>
@@ -81,49 +91,62 @@ body{background:linear-gradient(135deg,#090d16,#0f172a,#062c2b);color:#f1f5f9;mi
   </button>
 </div>
 
-<div class="modal" id="m">
+<div class="modal" id="m" onclick="if(event.target===this)closeM()">
   <div class="mbox">
     <button class="close" onclick="closeM()">&times;</button>
-    <h3 data-mnw="တၚ်ဂုဏ်ဗွဲမလောန်ရအဴ 🙏" data-my="ကျေးဇူးအထူးတင်ပါတယ် 🙏">တၚ်ဂုဏ်ဗွဲမလောန်ရအဴ 🙏</h3>
+    <h3 style="margin-bottom:6px">KPay / WavePay</h3>
     <div class="tabs">
-      <button class="tab active" onclick="setQR('kpay',this)">KPay QR</button>
-      <button class="tab" onclick="setQR('wave',this)">WavePay QR</button>
+      <button class="tab active" onclick="setPay('kpay',this)">KPay</button>
+      <button class="tab" onclick="setPay('wave',this)">WavePay</button>
     </div>
-    <div class="qr">
-      <img id="qimg" src="kpay-qr.png" alt="QR" onerror="this.style.display='none';document.getElementById('qtxt').style.display='block'">
-      <span id="qtxt" style="display:none">kpay-qr.png ပုံထည့်ရန်</span>
-    </div>
+    <div class="qr" id="qrBox">KPay QR ပုံ ထည့်ရန်</div>
   </div>
 </div>
 
 <script>
-const u=['ht','tps:/','/fon','ts.goo','glea','pis.co','m/css2','?fam','ily=No','to+Sa','ns+Mya','nmar:w','ght@40','0;600;','700&di','splay=','swap'].join('');
-const f=document.createElement('link');
-f.rel='stylesheet';
-f.href=u;
-document.head.appendChild(f);
-
-const LINKS={
-  fb:'https://facebook.com',
-  tg:'https://t.me',
-  yt:'https://youtube.com',
-  dl:'https://google.com'
+const LINKS = {
+  fb: 'https://www.facebook.com/saike2010',
+  tg: 'https://t.me/your_channel',
+  yt: 'https://youtube.com/@your_channel',
+  dl: 'https://example.com/file.pdf'
 };
-function go(k){window.open(LINKS[k],'_blank')}
-function setL(l,b){
-  document.querySelectorAll('.lbtn').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');
-  document.querySelectorAll('[data-mnw]').forEach(e=>e.textContent=e.getAttribute('data-'+l));
+
+const QR_IMAGES = {
+  kpay: '', // ဥပမာ 'kpay-qr.jpg'
+  wave: ''  // ဥပမာ 'wave-qr.jpg'
+};
+
+function go(key){
+  const url = LINKS[key] || key;
+  window.open(url, '_blank', 'noopener,noreferrer');
 }
-function openM(){document.getElementById('m').style.display='flex'}
-function closeM(){document.getElementById('m').style.display='none'}
-function setQR(t,b){
-  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');
-  const i=document.getElementById('qimg'),s=document.getElementById('qtxt');
-  i.style.display='block';s.style.display='none';
-  i.src=t==='kpay'?'kpay-qr.png':'wave-qr.png';
-  s.textContent=(t==='kpay'?'kpay-qr.png':'wave-qr.png')+' ပုံထည့်ရန်';
+
+function setL(lang, btn){
+  document.querySelectorAll('.lbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('[data-mnw]').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if(val) el.textContent = val;
+  });
+}
+
+function openM(){
+  document.getElementById('m').classList.add('open');
+}
+
+function closeM(){
+  document.getElementById('m').classList.remove('open');
+}
+
+function setPay(type, btn){
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const box = document.getElementById('qrBox');
+  if(QR_IMAGES[type]){
+    box.innerHTML = `<img src="${QR_IMAGES[type]}" alt="${type} QR">`;
+  }else{
+    box.textContent = type.toUpperCase() + ' QR ပုံ ထည့်ရန်';
+  }
 }
 </script>
 </body>
