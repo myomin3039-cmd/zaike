@@ -6,7 +6,7 @@
 <title>ဒုၚ်တၠုၚ်ရအဴ - ကြိုဆိုပါတယ်</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body,button{font-family:'Noto Sans Myanmar',sans-serif}
+body,button{font-family:'Noto Sans Myanmar',sans-serif !important}
 body{background:linear-gradient(135deg,#090d16,#0f172a,#062c2b);color:#f1f5f9;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 16px}
 .top{width:100%;max-width:440px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 .badge{background:#1e293b;border:1px solid #334155;padding:6px 14px;border-radius:50px;font-size:13px;font-weight:600;color:#2dd4bf}
@@ -16,14 +16,14 @@ body{background:linear-gradient(135deg,#090d16,#0f172a,#062c2b);color:#f1f5f9;mi
 .card{background:#1e293b;border:1px solid #334155;width:100%;max-width:440px;border-radius:26px;padding:26px 20px;box-shadow:0 12px 32px rgba(0,0,0,.45);text-align:center}
 .avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
 .name{font-size:20px;font-weight:700;margin-bottom:6px;color:#f8fafc}
-.bio{font-size:14px;line-height:1.6;color:#cbd5e1;margin-bottom:16px}
+.bio{font-size:14px;line-height:1.7;color:#cbd5e1;margin-bottom:16px}
 .socials{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .sp{background:#0f172a;border:1px solid #334155;color:#2dd4bf;padding:6px 14px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer}
 .rbox{background:#0f172a;border:1px solid #1e3a3a;border-radius:18px;padding:16px;text-align:left;margin-bottom:18px}
 .rtop{display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px;font-weight:600;color:#2dd4bf}
 .tag{background:#1e293b;color:#38bdf8;padding:2px 8px;border-radius:12px;border:1px solid #334155;font-size:11px}
 .rtitle{font-size:16px;font-weight:700;margin-bottom:4px;color:#f8fafc}
-.rdesc{font-size:13px;color:#94a3b8}
+.rdesc{font-size:13px;color:#94a3b8;line-height:1.6}
 .btn{display:block;width:100%;padding:14px;border-radius:15px;cursor:pointer;margin-bottom:12px;border:none}
 .b1{background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;box-shadow:0 6px 18px rgba(13,148,136,.3)}
 .b2{background:#0f172a;color:#2dd4bf;border:1.5px solid #0d9488}
@@ -96,9 +96,10 @@ body{background:linear-gradient(135deg,#090d16,#0f172a,#062c2b);color:#f1f5f9;mi
 </div>
 
 <script>
+const p1='https://fonts.',p2='https://googleapis.com';
 const f=document.createElement('link');
 f.rel='stylesheet';
-f.href='https://googleapis.com';
+f.href=p1+p2;
 document.head.appendChild(f);
 
 const LINKS={
