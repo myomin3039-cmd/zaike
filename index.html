@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ဒုၚ်တၠုၚ်ရအဴ - ကြိုဆိုပါတယ်</title>
 <style>
-@import url('https://googleapis.com');
 *{box-sizing:border-box;margin:0;padding:0}
 body,button{font-family:'Noto Sans Myanmar',sans-serif}
 body{background:linear-gradient(135deg,#090d16,#0f172a,#062c2b);color:#f1f5f9;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 16px}
@@ -97,6 +96,11 @@ body{background:linear-gradient(135deg,#090d16,#0f172a,#062c2b);color:#f1f5f9;mi
 </div>
 
 <script>
+const f=document.createElement('link');
+f.rel='stylesheet';
+f.href='https://googleapis.com';
+document.head.appendChild(f);
+
 const LINKS={
   fb:'https://facebook.com',
   tg:'https://t.me',
